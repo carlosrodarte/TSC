@@ -17,6 +17,32 @@
 */
 window.ARTIGOS = [
 {
+id:"bloom-energy-2026-12", tk:"BE", nome:"Bloom Energy", data:"2026-12", setor:"Energia para data centers", pilar:"Fronteira da inovação",
+titulo:"Bloom Energy: a energia virou o novo gargalo da IA, e a Bloom entrega onde a rede elétrica não chega",
+resumo:"Data centers de IA precisam de energia já, não daqui a cinco anos; as células a combustível da Bloom geram eletricidade no próprio local e transformaram a empresa em infraestrutura crítica.",
+conf:"Moderada, risco alto", horiz:"24 a 36 meses",
+corpo:[
+["h","Quem é a Bloom Energy"],
+["p","Sediada em San José, na Califórnia, a Bloom Energy fabrica servidores de energia baseados em células a combustível de óxido sólido. Eles geram eletricidade por reação eletroquímica, sem combustão, normalmente a partir de gás natural, e podem ser instalados diretamente no terreno do data center. É a chamada energia atrás do medidor: o cliente não depende da fila de conexão à rede elétrica."],
+["p","Em 2026, a empresa entrou no S&P 500 e passou de uma história de prejuízos recorrentes para uma companhia lucrativa e em forte crescimento."],
+["h","Minha tese"],
+["p","O gargalo da inteligência artificial deixou de ser apenas chip e passou a ser energia. Conseguir uma nova conexão à rede elétrica pode levar anos, e os grandes projetos de IA não podem esperar. A Bloom resolve exatamente esse problema: entrega capacidade de geração no local, de forma modular e rápida. Como disse o CEO K.R. Sridhar, o tempo até ter energia deixou de ser uma questão de compras e virou uma necessidade existencial."],
+["p","Isso se reflete nos parceiros. A Oracle tem acordo de até 2,8 GW, dos quais 1,2 GW já contratados. A AEP tem acordo de até 1 GW. A Brookfield ampliou para US$ 25 bilhões o seu programa de financiamento de projetos com a Bloom, cinco vezes o valor original. E, no fim de novembro, a imprensa noticiou que a SpaceX pediu licença ambiental no Texas para instalar cerca de 4,3 GW de células da Bloom em um complexo de data centers de IA. Ainda não é um contrato assinado, mas mostra o tamanho da demanda."],
+["h","Resultados do 3º trimestre de 2026"],
+["t",["Métrica","3T25","3T26"],[["Receita","US$ 519 mi","US$ 1.236 mi (+138%)"],["Receita de produtos","US$ 384 mi","US$ 1.074 mi (+179%)"],["Margem bruta não GAAP","30,4%","34,5%"],["Margem operacional GAAP","1,5%","18,2%"],["Lucro líquido","-US$ 23 mi","US$ 250 mi"],["EPS ajustado","US$ 0,15","US$ 0,94"]]],
+["p","A empresa elevou pela terceira vez no ano o guidance de receita de 2026, agora para US$ 4,4 a 4,6 bilhões, um crescimento de cerca de 122% no ponto médio. O caixa ao fim do trimestre era de aproximadamente US$ 2,5 bilhões."],
+["h","Valuation"],
+["p","Não é uma ação barata. Com o preço perto de US$ 227 no início de dezembro e cerca de 295 milhões de ações, o valor de mercado fica na faixa de US$ 67 bilhões, algo como 15 vezes a receita prevista para 2026. É um múltiplo que só se sustenta se o crescimento e a melhora de margem continuarem. A ação também é muito volátil: subiu cerca de 36% em duas sessões com a notícia da SpaceX e tem histórico de quedas fortes em meses de realização de lucro."],
+["h","O que pode dar certo"],
+["ul",["Demanda estrutural por energia para IA, maior do que a capacidade da rede de atender no prazo.","Parcerias de grande porte com Oracle, AEP e Brookfield, que dão visibilidade de receita.","Possível contrato com a SpaceX, que seria um dos maiores pedidos da história da empresa.","Alavancagem operacional comprovada: a margem operacional saiu de 1,5% para 18,2% em um ano.","Tecnologia modular e instalada no local, uma vantagem de prazo difícil de igualar."]],
+["h","O que pode dar errado"],
+["ul",["Fluxo de caixa: o fluxo de caixa livre do 3T26 foi negativo em cerca de US$ 180 milhões, com dinheiro preso em estoque e contas a receber. A ação caiu perto de 9% no dia do resultado por isso.","Valuation exigente, que deixa pouco espaço para decepções.","Concentração em clientes ligados à IA: se os investimentos em data centers desacelerarem, a demanda sente rápido.","Diluição: o número de ações cresceu, e a empresa tem notas conversíveis em circulação.","Risco de execução na expansão da fábrica e em projetos de vários gigawatts.","O acordo com a SpaceX ainda não tem preço nem cronograma divulgados."]],
+["h","Minha decisão"],
+["p","Estou comprando. A Bloom deixou de ser uma aposta em energia limpa e passou a ser parte da infraestrutura que viabiliza a IA. Ainda assim, entro com disciplina: a volatilidade é alta e o preço já embute muito otimismo, então prefiro montar a posição aos poucos, aproveitando as quedas."],
+["h","Horizonte e acompanhamento"],
+["p","Horizonte de 24 a 36 meses. O próximo gatilho é o resultado do 4º trimestre, previsto para fevereiro de 2027, que vai mostrar se o caixa preso no 3º trimestre voltou. Também vou acompanhar a conversão do acordo com a SpaceX em contrato firme, a evolução das margens e a capacidade da fábrica de acompanhar os pedidos."]
+]},
+{
 id:"3m-confirma-a-tese-2026-07", tk:"MMM", nome:"3M Company", data:"2026-07", setor:"Industrial", pilar:"Posição dominante",
 titulo:"3M confirma a tese: o 2º trimestre de 2026 valida a leitura estrutural feita em março",
 resumo:"Resultado acima do consenso, expansão de margem e guidance revisado para cima reforçam a tese de recuperação estrutural apresentada em março.",
