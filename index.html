@@ -212,50 +212,21 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
 @media(max-width:820px){.met,.pil{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="band"><div class="wrap">
-  <h1 style="font-size:clamp(30px,4vw,42px)">Método: como cada decisão é registrada</h1>
-  <p style="max-width:44em;color:var(--mute)">Todo artigo segue a mesma estrutura. A repetição é intencional: ela obriga a separar convicção de entusiasmo e permite comparar decisões ao longo do tempo.</p>
+  <h1 style="font-size:clamp(30px,4vw,42px)">Método: como analisamos cada empresa</h1>
+  <p style="max-width:44em;color:var(--mute)">Todo artigo segue a mesma lógica de análise. A repetição é intencional: ela obriga a separar convicção de entusiasmo e permite comparar as análises ao longo do tempo.</p>
   <div class="pil">
-    <div><b>Expertise técnica</b><p>Entendo a tecnologia por dentro antes de avaliar o negócio.</p></div>
+    <div><b>Expertise técnica</b><p>Entendemos a tecnologia por dentro antes de avaliar o negócio.</p></div>
     <div><b>Posição dominante</b><p>Empresas com vantagem competitiva difícil de replicar.</p></div>
     <div><b>Fronteira da inovação</b><p>Exposição às mudanças que vão redefinir a próxima década.</p></div>
   </div>
-  <div class="met" style="margin-top:30px">
-    <ol class="passos">
-      <li><b>Tese em uma frase</b>Se não cabe em uma frase, ainda não está clara.</li>
-      <li><b>Por que agora</b>O gatilho da compra nesta semana: preço, resultado, evento ou mudança estrutural.</li>
-      <li><b>Três motivos principais</b>Os fundamentos que sustentam a decisão, do mais ao menos importante.</li>
-      <li><b>O que pode dar errado</b>Riscos concretos e o que invalidaria a tese.</li>
-      <li><b>Como vou acompanhar</b>Indicadores e eventos que vou monitorar, e o critério de saída.</li>
-      <li><b>Posição e convicção</b>Peso na carteira, horizonte e nível de convicção de 1 a 5.</li>
-    </ol>
-    <div>
-      <button class="btn p copy" id="cp" type="button">Copiar modelo do artigo</button>
-      <pre id="modelo">ATIVO: Nome da empresa (TICKER)
-SEMANA: dd/mm/aaaa
-SETOR:
-PILAR TSC: Expertise técnica | Posição dominante | Fronteira da inovação
-
-1. TESE EM UMA FRASE
-
-2. POR QUE AGORA
-
-3. TRÊS MOTIVOS PRINCIPAIS
-   a)
-   b)
-   c)
-
-4. O QUE PODE DAR ERRADO
-
-5. COMO VOU ACOMPANHAR
-   Indicadores:
-   Critério de saída:
-
-6. POSIÇÃO E CONVICÇÃO
-   Peso na carteira:
-   Horizonte:
-   Convicção (1 a 5):</pre>
-    </div>
-  </div>
+  <ol class="passos" style="margin-top:34px;max-width:760px">
+    <li><b>Quem é a empresa</b>O negócio, os segmentos, a liderança e o que a diferencia.</li>
+    <li><b>Tese em uma frase</b>Se não cabe em uma frase, ainda não está clara.</li>
+    <li><b>Fundamentos e resultados</b>Receita, margens, geração de caixa e balanço, a partir dos números divulgados pela empresa.</li>
+    <li><b>Valuation</b>Como o mercado precifica a empresa hoje, comparada ao próprio histórico e aos pares do setor.</li>
+    <li><b>O que pode dar certo e o que pode dar errado</b>Catalisadores e riscos concretos, incluindo o que invalidaria a tese.</li>
+    <li><b>Horizonte e acompanhamento</b>O prazo da tese e os indicadores e eventos que vamos monitorar.</li>
+  </ol>
 </div></div>
 </section>
 
@@ -388,7 +359,6 @@ function rota(){
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",rota);rota();
-$("#cp").addEventListener("click",async()=>{const b=$("#cp");try{await navigator.clipboard.writeText($("#modelo").textContent);b.textContent="Modelo copiado"}catch(e){b.textContent="Selecione o texto abaixo para copiar"}setTimeout(()=>b.textContent="Copiar modelo do artigo",2500)});
 }
 </script>
 </body>
