@@ -164,7 +164,7 @@ td a{font-weight:600;text-decoration:none}
     <input id="q" type="search" placeholder="Buscar ticker, empresa ou tese" aria-label="Buscar">
     <select id="fs" aria-label="Filtrar por setor"><option value="">Todos os setores</option></select>
   </div>
-  <table class="stack"><thead><tr><th>Mês</th><th>Ativo</th><th>Tese em uma frase</th><th>Setor</th><th>Confiança</th></tr></thead><tbody id="tb"></tbody></table>
+  <table class="stack"><thead><tr><th>Mês</th><th>Ativo</th><th>Tese em uma frase</th><th>Setor</th></tr></thead><tbody id="tb"></tbody></table>
   <div class="vazio" id="vazio" hidden>Nenhum artigo encontrado com esse filtro.</div>
 </div></div>
 </section>
@@ -355,7 +355,7 @@ $("#fs").innerHTML+=setores.map(s=>`<option>${esc(s)}</option>`).join("");
 function lista(){
   const q=$("#q").value.trim().toLowerCase(),s=$("#fs").value;
   const r=A.filter(a=>(!s||a.setor===s)&&(!q||(a.tk+" "+a.nome+" "+a.resumo+" "+a.titulo).toLowerCase().includes(q)));
-  $("#tb").innerHTML=r.map(a=>`<tr><td class="n">${esc(fmt(a.data))}</td><td><a href="#${esc(a.id)}">${esc(a.tk)}</a> ${esc(a.nome)}</td><td>${esc(a.titulo)}</td><td>${esc(a.setor)}</td><td>${esc(a.conf||"")}</td></tr>`).join("");
+  $("#tb").innerHTML=r.map(a=>`<tr><td class="n">${esc(fmt(a.data))}</td><td><a href="#${esc(a.id)}">${esc(a.tk)}</a> ${esc(a.nome)}</td><td>${esc(a.titulo)}</td><td>${esc(a.setor)}</td></tr>`).join("");
   $("#vazio").hidden=r.length>0;
 }
 $("#q").addEventListener("input",lista);$("#fs").addEventListener("change",lista);lista();
