@@ -164,7 +164,7 @@ td a{font-weight:600;text-decoration:none}
     <input id="q" type="search" placeholder="Buscar ticker, empresa ou tese" aria-label="Buscar">
     <select id="fs" aria-label="Filtrar por setor"><option value="">Todos os setores</option></select>
   </div>
-  <table class="stack"><thead><tr><th>Semana</th><th>Ativo</th><th>Tese em uma frase</th><th>Setor</th><th>Confiança</th></tr></thead><tbody id="tb"></tbody></table>
+  <table class="stack"><thead><tr><th>Mês</th><th>Ativo</th><th>Tese em uma frase</th><th>Setor</th><th>Confiança</th></tr></thead><tbody id="tb"></tbody></table>
   <div class="vazio" id="vazio" hidden>Nenhum artigo encontrado com esse filtro.</div>
 </div></div>
 </section>
@@ -338,8 +338,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const M=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const ML=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const fmt=d=>{const p=d.split("-");return p[2]?p[2]+"/"+p[1]+"/"+p[0]:M[+p[1]-1]+"/"+p[0]};
-const fmtL=d=>{const p=d.split("-").map(Number);return (p[2]?p[2]+" de ":"")+ML[p[1]-1]+" de "+p[0]};
+const fmt=d=>{const p=d.split("-");return M[+p[1]-1]+"/"+p[0]};
+const fmtL=d=>{const p=d.split("-").map(Number);return ML[p[1]-1]+" de "+p[0]};
 const A=(window.ARTIGOS||[]).slice().sort((a,b)=>b.data.slice(0,7).localeCompare(a.data.slice(0,7)));
 const ult=A[0];
 if(ult){
