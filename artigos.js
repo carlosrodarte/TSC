@@ -31,7 +31,7 @@ corpo:[
 ["p","O dado que efetivamente muda a leitura prospectiva da tese foi a revisão da projeção de LPA ajustado para 2026, que passou da faixa de US$ 8,50 a US$ 8,70 para US$ 8,80 a US$ 8,95. Uma companhia não eleva guidance de forma expressiva em um único trimestre sem visibilidade real de sustentação de margem e demanda para os trimestres seguintes."],
 ["h","Reação do mercado e leitura dos analistas"],
 ["p","As ações subiram 5,7% no pré-mercado, de um fechamento anterior de US$ 159,11 para perto de US$ 168,12. A reação dos analistas não foi unânime, o que é saudável para uma leitura equilibrada."],
-["ul",["A favor: Goldman Sachs retomou cobertura com recomendação de compra e alvo de US$ 190; Wolfe Research manteve Outperform com alvo de US$ 189; parceria estratégica com a Microsoft voltada à infraestrutura de data centers de IA.","Cautela: Bernstein manteve Underperform com alvo de US$ 140, citando investimento em P&D e o passivo de PFAS, que continua sendo o principal risco de cauda da tese."]],
+["ul",["A favor: Goldman Sachs retomou cobertura com recomendação de compra; Wolfe Research manteve Outperform; parceria estratégica com a Microsoft voltada à infraestrutura de data centers de IA.","Cautela: Bernstein manteve Underperform, citando investimento em P&D e o passivo de PFAS, que continua sendo o principal risco de cauda da tese."]],
 ["h","Minha leitura"],
 ["p","A convergência entre resultado acima do consenso, expansão de margem e guidance revisado para cima é o tipo de confirmação que reforça uma tese de médio prazo, mas não a torna imune a risco. Continuo comprando o papel: confiança moderada a alta na continuidade da melhora operacional, e confiança mais baixa, dependente de desdobramentos jurídicos, quanto ao desconto de valuation ainda embutido por causa do PFAS."]
 ]},
@@ -49,13 +49,11 @@ corpo:[
 ["p","No Q1 FY2026, a receita recorde de US$ 1,43 bilhão (+33%) só não foi maior por restrição de oferta, segundo o próprio CEO. O backlog total chegou a cerca de US$ 7 bilhões, com 80% em produtos e software."],
 ["t",["Métrica","Valor"],[["Receita FY2025","US$ 4,77 bi (+18,8%)"],["Receita Q1 FY2026","US$ 1,43 bi (+33%)"],["EPS ajustado Q1 FY2026","US$ 1,35 (+111%)"],["Margem operacional ajustada Q1","17,9% (+560 bps)"],["Backlog total","~US$ 7 bi"],["Guidance de receita FY2026","US$ 5,9 a 6,3 bi"]]],
 ["h","Valuation"],
-["p","Depois de uma alta de 362% em 52 semanas, o valuation já antecipa um ciclo de crescimento relevante: P/E forward de cerca de 49x e EV/EBITDA de cerca de 79x, contra mediana histórica de 15x. O PEG próximo de 1,0x sugere que o crescimento não está totalmente precificado, mas o preço já superou o alvo médio dos analistas."],
+["p","Depois de uma alta de 362% em 52 semanas, o valuation já antecipa um ciclo de crescimento relevante: P/E forward de cerca de 49x e EV/EBITDA de cerca de 79x, contra mediana histórica de 15x. O PEG próximo de 1,0x sugere que o crescimento não está totalmente precificado, mas parte relevante do ciclo já está no preço."],
 ["h","O que pode dar certo"],
 ["ul",["Demanda sem precedente comprovada em resultados, com visibilidade de backlog recorde.","Três dos quatro maiores hyperscalers com contrato, escalando em 2027.","Expansão de margem em execução, com receita crescendo muito acima das despesas.","Novo mercado dentro dos data centers com a Nubis."]],
 ["h","O que pode dar errado"],
 ["ul",["Valuation plenamente precificado: qualquer decepção pode gerar correção de 20% a 35%.","Concentração: três clientes somam cerca de 47% da receita.","Restrições na cadeia de suprimentos e custo de componentes.","Incerteza tarifária e capex acima do histórico pressionando o caixa livre no curto prazo."]],
-["h","Cenários (12 meses)"],
-["t",["Cenário","Prob.","Preço-alvo"],[["Otimista","25%","US$ 480"],["Base","45%","US$ 390"],["Neutro","20%","US$ 300"],["Pessimista","10%","US$ 220"]]],
 ["h","Minha decisão"],
 ["p","Acumular gradualmente, aproveitando fraquezas, em vez de compra imediata no nível atual. A tese de infraestrutura de rede para IA está correta; a questão é quanto já foi precificado. O resultado do Q2 FY2026 é o próximo gatilho para confirmar a sustentabilidade da margem."]
 ]},
@@ -77,8 +75,6 @@ corpo:[
 ["ul",["Liderança de receita comprovada no setor.","Fidelidade técnica superior e roteiro para 256 qubits.","Integração vertical com a SkyWater.","Expansão global com governos e instituições de pesquisa.","Caixa suficiente para vários anos de execução."]],
 ["h","O que pode dar errado"],
 ["ul",["Prejuízos operacionais crescentes, sem prazo para o equilíbrio.","Risco regulatório no fechamento da SkyWater.","Diluição acelerada (+31,6% de ações em um ano) e short interest elevado.","Concorrência de gigantes com recursos ilimitados.","Volatilidade extrema (beta de 2,73)."]],
-["h","Cenários (24 meses)"],
-["t",["Cenário","Prob.","Preço-alvo"],[["Otimista","25%","US$ 85"],["Base","45%","US$ 60"],["Neutro","20%","US$ 30"],["Pessimista","10%","US$ 15"]]],
 ["h","Minha decisão"],
 ["p","Posição limitada, entre 2% e 5% da carteira, com horizonte de 2 a 3 anos. Os gatilhos de curto prazo são o resultado do Q1 2026 e o fechamento da SkyWater."]
 ]},
@@ -98,10 +94,8 @@ corpo:[
 ["ul",["Chips fotônicos em temperatura ambiente eliminam a principal barreira de custo.","Caixa suficiente até pelo menos 2028.","Fab 1 já gerando receita de serviços de fundição.","Demonstração com a Ciena de comunicação segura com QKD e PQC."]],
 ["h","O que pode dar errado"],
 ["ul",["Receita muito distante do valor de mercado (P/S de cerca de 2.400x).","Diluição contínua esperada.","Concorrência de gigantes e startups bem financiadas.","Sem horizonte claro de lucratividade.","Volatilidade extrema (beta de 2,65)."]],
-["h","Cenários (24 a 36 meses)"],
-["t",["Cenário","Prob.","Preço-alvo"],[["Otimista","20%","US$ 20"],["Base","35%","US$ 12"],["Neutro","25%","US$ 7"],["Pessimista","20%","US$ 3"]]],
 ["h","Minha decisão"],
-["p","Posição pequena, no máximo 1% a 3% da carteira, com horizonte de 3 a 5 anos. A relação é assimétrica: o caixa limita parte da queda, e o ganho pode ser múltiplo do preço atual se a tecnologia escalar."]
+["p","Posição pequena, no máximo 1% a 3% da carteira, com horizonte de 3 a 5 anos. A relação é assimétrica: o caixa dá sustentação ao balanço, e o potencial é relevante se a tecnologia escalar comercialmente."]
 ]},
 {
 id:"amazon-2026-03", tk:"AMZN", nome:"Amazon.com", data:"2026-03-16", setor:"Nuvem e e-commerce", pilar:"Posição dominante",
@@ -121,8 +115,6 @@ corpo:[
 ["ul",["AWS em aceleração e monetização crescente de IA (Bedrock e chips Trainium).","Publicidade como segundo motor de crescimento.","Cadeia de IA verticalmente integrada.","Fluxo de caixa livre estruturalmente subavaliado.","Flywheel de e-commerce e Prime."]],
 ["h","O que pode dar errado"],
 ["ul",["Retorno incerto sobre o capex de US$ 200 bilhões.","Pressão de margem no curto prazo, com custos do Project Kuiper.","Risco regulatório e antitruste.","Concorrência de Azure e Google Cloud em IA.","Risco de execução do Kuiper."]],
-["h","Cenários (12 a 24 meses)"],
-["t",["Cenário","Prob.","Preço-alvo"],[["Otimista","35%","US$ 320"],["Base","45%","US$ 250"],["Pessimista","20%","US$ 150"]]],
 ["h","Minha decisão"],
 ["p","Para o longo prazo, o caso é robusto. O principal indicador a acompanhar é a taxa de crescimento da AWS: acima de 25% confirma que a demanda de IA encontrou a capacidade construída."]
 ]},
@@ -143,8 +135,6 @@ corpo:[
 ["ul",["Aceleração da inovação, com meta de 350 lançamentos em 2026.","Expansão contínua de margens.","Encerramento do ciclo de litígios.","Forte geração de caixa.","Mais de 60 anos consecutivos de aumento de dividendos."]],
 ["h","O que pode dar errado"],
 ["ul",["Segmento Consumer em queda.","Crescimento orgânico modesto.","Risco de tarifas europeias.","Alavancagem financeira.","Exposição macroeconômica."]],
-["h","Cenários (12 meses)"],
-["t",["Cenário","Prob.","Preço-alvo"],[["Otimista","25%","US$ 185"],["Base","50%","US$ 168"],["Pessimista","25%","US$ 130"]]],
 ["h","Minha decisão"],
 ["p","Para 3 a 5 anos, a tese é robusta: litígios encerrados, inovação reativada e eficiência operacional. O dividendo funciona como piso de suporte para o preço."]
 ]},
@@ -166,8 +156,6 @@ corpo:[
 ["ul",["Crescimento acelerado de nuvem com mais de 3 anos de visibilidade.","Expansão histórica de margem e caixa.","IA como alavanca de upsell.","Balanço sólido e recompras.","Perfil defensivo de crescimento (beta de 0,71)."]],
 ["h","O que pode dar errado"],
 ["ul",["Desaceleração do current cloud backlog.","Guidance de 2026 abaixo das expectativas.","Câmbio EUR/USD.","Complexidade das migrações.","Concorrência em IA."]],
-["h","Cenários"],
-["t",["Cenário","Prob.","Preço-alvo"],[["Otimista","30%","US$ 260"],["Base","45%","US$ 215"],["Pessimista","25%","US$ 150"]]],
 ["h","Minha decisão"],
 ["p","Comprando. Para 3 a 5 anos, o caso é ainda mais forte, porque o ciclo de migração está em estágio inicial e a monetização de IA no ERP é substancial."]
 ]},
