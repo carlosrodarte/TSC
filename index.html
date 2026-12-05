@@ -294,6 +294,7 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
 <style>
 footer{background:#fff;color:#3a4357;font:14px/1.6 Inter,sans-serif;border-top:3px solid var(--gold);color-scheme:light}
 footer .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.em-sobre footer p{display:none}
 footer img{height:56px;width:auto;display:block}
 footer p{max-width:60em;margin:0;font-size:12px;line-height:1.5;opacity:.85}
 </style>
@@ -354,6 +355,7 @@ function rota(){
   const v=a?"artigo":(views.includes(h)?h:"inicio");
   if(a)artigo(a);
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.body.classList.toggle("em-sobre",v==="sobre");
   document.querySelectorAll(".nav a").forEach(n=>{const t=n.getAttribute("href").slice(1);if(t===v||(v==="artigo"&&t==="arquivo"))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")});
   document.title=a?a.tk+" · The Strategy Club":"The Strategy Club";
   window.scrollTo(0,0);
