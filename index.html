@@ -345,7 +345,7 @@ function artigo(a){
   <div class="box"><h2>Tese em uma frase</h2><p style="margin:0;font-size:19px;font-family:Merriweather,serif">${esc(a.resumo)}</p></div>
   <div class="box"><div class="kv">${kv.map(k=>`<div><span>${esc(k[0])}</span><b style="white-space:normal">${esc(k[1])}</b></div>`).join("")}</div></div>
   ${(a.corpo||[]).map(bloco).join("")}
-  <p class="disc">Este artigo expressa apenas a minha opinião e descreve como chego às minhas decisões de investimento. Seu conteúdo é exclusivamente informativo e não deve ser interpretado como recomendação. As empresas e ativos mencionados são apresentados somente para fins educacionais e não constituem indicação de compra, venda ou manutenção de qualquer ativo, nem configuram consultoria ou análise individualizada, conforme as normas vigentes. Dados referentes à data de publicação.</p>
+  <p class="disc">O que você lê aqui é a forma como eu penso e decido meus próprios investimentos, compartilhada com propósito educacional. Nada neste artigo deve ser entendido como recomendação de compra, venda ou manutenção de ativos, nem como consultoria ou análise individualizada. As empresas citadas ilustram um método, não uma indicação. Dados válidos na data de publicação.</p>
   <div class="pn">${ant?`<a class="btn s" style="color:var(--ink)" href="#${esc(ant.id)}">Anterior: ${esc(ant.tk)}</a>`:"<span></span>"}${prox?`<a class="btn s" style="color:var(--ink)" href="#${esc(prox.id)}">Próximo: ${esc(prox.tk)}</a>`:""}</div>`;
 }
 const views=["inicio","arquivo","metodo","clube","sobre"];
