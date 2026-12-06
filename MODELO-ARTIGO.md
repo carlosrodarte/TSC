@@ -32,3 +32,10 @@ O que fiz e por quê, em tom de diário pessoal. Sem indicar percentual de carte
 
 ## 8. Horizonte e acompanhamento
 Prazo da tese e indicadores ou eventos a monitorar.
+
+## Gráfico "Como a empresa ganha dinheiro" (opcional)
+Dados do último trimestre, retirados do release oficial da empresa:
+- Receita por segmento (e variação anual)
+- Custo da receita e lucro bruto
+- Despesas operacionais e lucro operacional
+- Impostos, outros itens e lucro líquido

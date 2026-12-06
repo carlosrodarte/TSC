@@ -14,6 +14,8 @@
     horiz   horizonte (opcional)
     corpo   lista de blocos: ["h","subtítulo"], ["p","parágrafo"], ["ul",["item","item"]],
             ["t",["coluna","coluna"],[["linha","linha"],...]]
+            ["sankey",{titulo,periodo,fonte,destaques:[[rótulo,valor,var%]],nos:[{id,rotulo,valor,var,tipo:"in|pos|neg",col}],fluxos:[[de,para,valor]]}]
+            (gráfico de como a empresa ganha dinheiro; valores em US$ milhões)
 */
 window.ARTIGOS = [
 {
@@ -60,6 +62,15 @@ corpo:[
 ["p","Isso se reflete nos parceiros. A Oracle tem acordo de até 2,8 GW, dos quais 1,2 GW já contratados. A AEP tem acordo de até 1 GW. A Brookfield ampliou para US$ 25 bilhões o seu programa de financiamento de projetos com a Bloom, cinco vezes o valor original. E, no fim de novembro, a imprensa noticiou que a SpaceX pediu licença ambiental no Texas para instalar cerca de 4,3 GW de células da Bloom em um complexo de data centers de IA. Ainda não é um contrato assinado, mas mostra o tamanho da demanda."],
 ["h","Resultados do 3º trimestre de 2026"],
 ["t",["Métrica","3T25","3T26"],[["Receita","US$ 519 mi","US$ 1.236 mi (+138%)"],["Receita de produtos","US$ 384 mi","US$ 1.074 mi (+179%)"],["Margem bruta não GAAP","30,4%","34,5%"],["Margem operacional GAAP","1,5%","18,2%"],["Lucro líquido","-US$ 23 mi","US$ 250 mi"],["EPS ajustado","US$ 0,15","US$ 0,94"]]],
+["sankey",{titulo:"Bloom Energy: como a empresa ganha dinheiro",periodo:"3º trimestre de 2026 (GAAP, em US$ milhões)",fonte:"Bloom Energy, resultado do 3T26 (8-K). Variações calculadas sobre o 3T25.",
+destaques:[["Receita",1235.8,138],["Lucro bruto",417.1,175],["Custo da receita",818.7,123],["Lucro líquido",250.3,null]],
+nos:[{id:"prod",rotulo:"Produtos",valor:1073.6,var:179,tipo:"in",col:0},{id:"serv",rotulo:"Serviços e outros",valor:162.2,var:20,tipo:"in",col:0},
+{id:"rec",rotulo:"Receita total",valor:1235.8,var:138,tipo:"in",col:1},
+{id:"lb",rotulo:"Lucro bruto",valor:417.1,var:175,tipo:"pos",col:2},{id:"cr",rotulo:"Custo da receita",valor:818.7,var:123,tipo:"neg",col:2},
+{id:"oper",rotulo:"Lucro operacional",valor:225.4,var:"revertido de quase zero",tipo:"pos",col:3},{id:"fin",rotulo:"Outros itens líquidos",valor:24.9,var:null,tipo:"pos",col:3},{id:"desp",rotulo:"Despesas operacionais",valor:191.7,var:null,tipo:"neg",col:3},
+
+{id:"ll",rotulo:"Lucro líquido",valor:250.3,var:"revertido de prejuízo",tipo:"pos",col:4}],
+fluxos:[["prod","rec",1073.6],["serv","rec",162.2],["rec","lb",417.1],["rec","cr",818.7],["lb","oper",225.4],["lb","desp",191.7],["oper","ll",225.4],["fin","ll",24.9]]}],
 ["p","A empresa elevou pela terceira vez no ano o guidance de receita de 2026, agora para US$ 4,4 a 4,6 bilhões, um crescimento de cerca de 122% no ponto médio. O caixa ao fim do trimestre era de aproximadamente US$ 2,5 bilhões."],
 ["h","Valuation"],
 ["p","Não é uma ação barata. Com o preço perto de US$ 227 no início de dezembro e cerca de 295 milhões de ações, o valor de mercado fica na faixa de US$ 67 bilhões, algo como 15 vezes a receita prevista para 2026. É um múltiplo que só se sustenta se o crescimento e a melhora de margem continuarem. A ação também é muito volátil: subiu cerca de 36% em duas sessões com a notícia da SpaceX e tem histórico de quedas fortes em meses de realização de lucro."],

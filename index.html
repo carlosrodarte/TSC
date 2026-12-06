@@ -190,6 +190,18 @@ td a{font-weight:600;text-decoration:none}
 .art ol li b{font-family:Merriweather,serif}
 .art table{width:100%;border-collapse:collapse;font:15px Inter,sans-serif;margin:12px 0 18px}.art th{text-align:left;border-bottom:2px solid var(--gold);padding:8px 6px;color:var(--mute)}.art td{border-bottom:1px solid var(--line);padding:8px 6px}
 .art td:not(:first-child){white-space:nowrap}
+.sk{margin:26px 0;border:1px solid var(--line);border-radius:12px;background:#fff;color:#121a2b;padding:18px 14px 12px;color-scheme:light}
+.sk h3{font:700 18px Merriweather,serif;margin:0 0 2px;color:#0a1934}
+.sk .sub{font:13px Inter,sans-serif;color:#5a6478;margin:0 0 10px}
+.sk .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sk .kp div{background:#0a1934;color:#fff;border-radius:8px;padding:8px 10px;font:12px Inter,sans-serif}
+.sk .kp b{display:block;font:700 15px/1.3 Inter,sans-serif;margin-top:2px}
+.sk .kp i{white-space:nowrap}
+.sk .kp i{font-style:normal;font-weight:600}
+.sk .up{color:#1f9d55}.sk .dn{color:#d64545}.sk .kp .up{color:#7ee2a8}.sk .kp .dn{color:#ff9b9b}
+.sk .fonte{font:12px Inter,sans-serif;color:#5a6478;margin:6px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sk svg{display:block;width:100%;min-width:680px;height:auto}
+@media(max-width:600px){.sk .kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .disc{font:13px/1.5 Inter,sans-serif;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
 </style>
@@ -303,7 +315,7 @@ footer p{max-width:60em;margin:0;font-size:12px;line-height:1.5;opacity:.85}
   <p>As empresas, ativos e classes de investimentos mencionados neste site são apresentados apenas para fins educacionais e informativos. Não constituem recomendação de compra, venda ou manutenção de qualquer investimento, nem caracterizam consultoria ou análise individualizada, conforme as normas vigentes. O clube está fechado para novos cotistas. Eventuais aberturas futuras serão comunicadas pelos canais oficiais.</p>
 </div></footer>
 
-<script src="artigos.js?v=20261206a"></script>
+<script src="artigos.js?v=20261206b"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -331,7 +343,27 @@ function lista(){
   $("#vazio").hidden=r.length>0;
 }
 $("#q").addEventListener("input",lista);$("#fs").addEventListener("change",lista);lista();
+const fmtV=v=>"US$ "+(Math.abs(v)>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:2})+" bi":v.toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi");
+const varTxt=x=>x==null||x===""?"":(typeof x==="number"?`<tspan class="${x>=0?"up":"dn"}">${x>=0?"▲":"▼"} ${Math.abs(x).toLocaleString("pt-BR")}% a/a</tspan>`:`<tspan class="up">${esc(x)}</tspan>`);
+function sankey(d){
+  const W=1100,H=560,nw=14,top=20,gap=26,N=d.nos,by={};N.forEach(n=>by[n.id]=n);
+  const cols=Math.max(...N.map(n=>n.col))+1,xs=c=>170+c*((W-170-190)/(cols-1));
+  const tot=c=>N.filter(n=>n.col===c).reduce((a,n)=>a+n.valor,0)+gap*(N.filter(n=>n.col===c).length-1);
+  const k=Math.min(...[...Array(cols).keys()].map(c=>(H-top*2-gap*(N.filter(n=>n.col===c).length-1))/N.filter(n=>n.col===c).reduce((a,n)=>a+n.valor,0)));
+  for(let c=0;c<cols;c++){const L=N.filter(n=>n.col===c);const h=L.reduce((a,n)=>a+n.valor*k,0)+gap*(L.length-1);let y=(H-h)/2;L.forEach(n=>{n.x=xs(c);n.y=y;n.h=Math.max(2,n.valor*k);n.o=0;n.i=0;y+=n.h+gap})}
+  const cor={in:"#b9bfca",pos:"#1f9d55",neg:"#d64545"};
+  let bands="",bars="",labs="";
+  d.fluxos.forEach(([a,b,v])=>{const s=by[a],t=by[b],h=v*k,x0=s.x+nw,x1=t.x,y0=s.y+s.o,y1=t.y+t.i;s.o+=h;t.i+=h;const m=(x0+x1)/2;
+    bands+=`<path d="M${x0},${y0}C${m},${y0} ${m},${y1} ${x1},${y1}L${x1},${y1+h}C${m},${y1+h} ${m},${y0+h} ${x0},${y0+h}Z" fill="${cor[t.tipo==="in"?"in":t.tipo]}" opacity="${t.tipo==="in"||s.tipo==="in"&&t.tipo!=="neg"?.35:.32}"/>`});
+  N.forEach(n=>{bars+=`<rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" rx="2" fill="${n.tipo==="in"?"#6b7385":cor[n.tipo]}"/>`;
+    const last=n.col===cols-1,first=n.col===0,cy=n.y+n.h/2,lx=first?n.x-8:n.x+nw+8,anc=first?"end":"start";
+    const box=!first&&!last?`<rect x="${lx-4}" y="${cy-30}" width="150" height="54" rx="6" fill="#fff" opacity=".85"/>`:"";
+    labs+=`${box}<text x="${lx}" y="${cy-12}" text-anchor="${anc}" font-family="Inter,sans-serif" font-size="14"><tspan font-weight="700" fill="#0a1934">${esc(n.rotulo)}</tspan><tspan x="${lx}" dy="17" fill="#121a2b">${fmtV(n.valor)}</tspan><tspan x="${lx}" dy="17" font-size="13">${varTxt(n.var)}</tspan></text>`});
+  const kp=(d.destaques||[]).map(([r,v,x])=>`<div>${esc(r)}<b>${fmtV(v)} <i class="${x>=0?"up":"dn"}">${x==null?"":(x>=0?"▲":"▼")+" "+Math.abs(x).toLocaleString("pt-BR")+"%"}</i></b></div>`).join("");
+  return `<figure class="sk"><h3>${esc(d.titulo)}</h3><p class="sub">${esc(d.periodo)}</p>${kp?`<div class="kp">${kp}</div>`:""}<div class="scroll"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.titulo)}"><style>.up{fill:#1f9d55}.dn{fill:#d64545}</style>${bands}${bars}${labs}</svg></div><p class="fonte"><span>Fonte: ${esc(d.fonte)}</span><span>The Strategy Club</span></p></figure>`;
+}
 const bloco=b=>{const[t,x,y]=b;
+  if(t==="sankey")return sankey(x);
   if(t==="h")return `<h2 class="s">${esc(x)}</h2>`;
   if(t==="p")return `<p>${esc(x)}</p>`;
   if(t==="ul")return `<ul>${x.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
