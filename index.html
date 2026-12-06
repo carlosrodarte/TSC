@@ -355,7 +355,7 @@ function rota(){
   const v=a?"artigo":(views.includes(h)?h:"inicio");
   if(a)artigo(a);
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-  document.body.classList.toggle("em-sobre",v==="sobre");
+  document.body.classList.toggle("em-sobre",v==="sobre"||v==="artigo");
   document.querySelectorAll(".nav a").forEach(n=>{const t=n.getAttribute("href").slice(1);if(t===v||(v==="artigo"&&t==="arquivo"))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")});
   document.title=a?a.tk+" · The Strategy Club":"The Strategy Club";
   window.scrollTo(0,0);
