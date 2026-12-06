@@ -17,6 +17,36 @@
 */
 window.ARTIGOS = [
 {
+id:"crowdstrike-2026-12", tk:"CRWD", nome:"CrowdStrike", data:"2026-12", setor:"Cibersegurança", pilar:"Posição dominante",
+titulo:"CrowdStrike: a plataforma que virou padrão em cibersegurança agora quer proteger também os agentes de IA",
+resumo:"O melhor trimestre da história, crescimento de ARR acelerando há cinco trimestres e a compra da Zscaler colocam a CrowdStrike no caminho de se tornar a plataforma central de segurança das empresas.",
+conf:"Moderada a alta", horiz:"24 a 36 meses",
+corpo:[
+["h","Quem é a CrowdStrike"],
+["p","A CrowdStrike é uma das líderes globais em cibersegurança. Sua plataforma Falcon, nativa em nuvem, protege dispositivos, servidores, cargas em nuvem e identidades a partir de um único agente e de uma base de dados centralizada. O modelo é de assinatura, com receita recorrente e alta previsibilidade."],
+["p","Nos últimos anos, a empresa ampliou o portfólio para segurança em nuvem, gestão de identidades, SIEM de nova geração e, mais recentemente, proteção de agentes de IA com o Falcon Guardian."],
+["h","Minha tese"],
+["p","Segurança é uma das poucas despesas de tecnologia que as empresas não cortam, e a IA aumenta tanto a superfície de ataque quanto a sofisticação dos ataques. Nesse cenário, os clientes estão consolidando fornecedores em poucas plataformas, e a CrowdStrike é uma das principais beneficiárias desse movimento."],
+["p","O modelo Falcon Flex, que permite ao cliente contratar um volume de créditos e ativar novos módulos sem um novo contrato, está acelerando essa consolidação: o ARR das contas Flex passou de US$ 2,79 bilhões, o dobro do ano anterior."],
+["p","O ponto que mais me chamou atenção foi o Falcon Guardian, solução para descobrir, governar e proteger agentes de IA dentro das empresas. Ele passou de US$ 100 milhões de ARR menos de um ano após o lançamento e já é o produto de crescimento mais rápido da história da companhia. Proteger agentes de IA tende a ser uma categoria nova e grande."],
+["h","Resultados do 3º trimestre do ano fiscal 2027"],
+["t",["Métrica","3T FY27","Variação anual"],[["Receita","US$ 1,58 bi","+28%"],["Receita de assinaturas","US$ 1,50 bi","+29%"],["ARR","US$ 6,26 bi","+27%"],["Novo ARR líquido","US$ 419 mi (recorde)","+58%"],["Fluxo de caixa livre","US$ 474 mi (30% da receita)","+60%"],["Margem bruta de assinaturas não GAAP","82%",""]]],
+["p","Foi o quinto trimestre seguido de aceleração do crescimento do ARR. A empresa elevou a projeção de crescimento do novo ARR líquido do ano fiscal para 45% no ponto médio e encerrou o trimestre com cerca de US$ 5,4 bilhões em caixa."],
+["h","A compra da Zscaler"],
+["p","No mesmo dia do resultado, a CrowdStrike anunciou a compra da Zscaler, líder em segurança de rede no modelo zero trust, em uma operação toda em ações avaliada em cerca de US$ 43,9 bilhões: cada ação da Zscaler será trocada por 1,135 ação da CrowdStrike. É a maior aquisição já feita no setor."],
+["p","Estrategicamente, faz muito sentido: une a proteção de dispositivos, nuvem e identidade da CrowdStrike à segurança de acesso e de rede da Zscaler, cobrindo praticamente toda a superfície de ataque de uma empresa em uma só plataforma. A conclusão está prevista para o segundo semestre do ano fiscal 2028, sujeita à aprovação dos acionistas e dos reguladores."],
+["h","Valuation"],
+["p","A CrowdStrike nunca foi barata e continua sendo negociada com prêmio em relação ao setor. Mesmo com um trimestre forte, a ação caiu perto de 9% no dia seguinte ao resultado, em parte pela reação típica do mercado a grandes aquisições pagas em ações e em parte porque as expectativas já estavam elevadas. Para mim, essa queda abriu uma janela melhor de entrada."],
+["h","O que pode dar certo"],
+["ul",["Consolidação de fornecedores de segurança em poucas plataformas, com a CrowdStrike entre as líderes.","Aceleração do ARR por cinco trimestres seguidos e projeção de novo ARR elevada.","Falcon Flex ampliando o número de módulos por cliente.","Falcon Guardian abrindo uma categoria nova: segurança de agentes de IA.","Geração de caixa forte, com margem de fluxo de caixa livre de 30%.","Zscaler completando a plataforma com segurança de rede."]],
+["h","O que pode dar errado"],
+["ul",["Risco de integração e de execução na maior aquisição da história do setor.","Diluição dos acionistas, já que a compra é paga em ações.","Aprovação regulatória e dos acionistas ainda pendente.","Remuneração em ações elevada: o resultado GAAP ainda está perto do zero, apesar do forte lucro ajustado.","Valuation exigente, que pune qualquer frustração com o crescimento.","Concorrência de Microsoft, Palo Alto Networks e novas plataformas de segurança baseadas em IA."]],
+["h","Minha decisão"],
+["p","Estou comprando. Vejo a CrowdStrike como uma empresa de posição dominante em um setor que só ganha importância com a IA, e a queda após o resultado me deu um ponto de entrada mais confortável. Vou montar a posição de forma gradual, porque a integração com a Zscaler vai trazer volatilidade nos próximos trimestres."],
+["h","Horizonte e acompanhamento"],
+["p","Horizonte de 24 a 36 meses. Vou acompanhar a evolução do novo ARR líquido e do Falcon Flex, o crescimento do Falcon Guardian, o andamento das aprovações da compra da Zscaler e a evolução da margem operacional GAAP."]
+]},
+{
 id:"bloom-energy-2026-12", tk:"BE", nome:"Bloom Energy", data:"2026-12", setor:"Energia para data centers", pilar:"Fronteira da inovação",
 titulo:"Bloom Energy: a energia virou o novo gargalo da IA, e a Bloom entrega onde a rede elétrica não chega",
 resumo:"Data centers de IA precisam de energia já, não daqui a cinco anos; as células a combustível da Bloom geram eletricidade no próprio local e transformaram a empresa em infraestrutura crítica.",
