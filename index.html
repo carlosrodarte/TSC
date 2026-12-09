@@ -46,7 +46,7 @@ button,select,input{font:15px/1.2 Inter,system-ui,sans-serif}
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="The Strategy Club, início"><img src="logo.png" alt="The Strategy Club"></a>
     <nav class="nav" aria-label="Seções">
-      <a href="#inicio">Início</a><a href="#arquivo">Artigos</a><a href="#metodo">Método</a><a href="#clube">Clube</a><a href="https://carlosrodarte.github.io/painelTSC/" target="_blank" rel="noopener">Painel</a><a href="#sobre">Sobre</a>
+      <a href="#inicio">Início</a><a href="#arquivo">Artigos</a><a href="#metodo">Método</a><a href="#clube">Clube</a><a href="#painel">Painel</a><a href="#sobre">Sobre</a>
     </nav>
   </div>
 </header>
@@ -274,6 +274,81 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
 </div></div>
 </section>
 
+<!-- PAINEL -->
+<section class="view" id="v-painel">
+<style>
+#v-painel{--pv-card:#0a1934;--pv-line:#22314f;--pv-ink:#eef2f8;--pv-mute:#a9b4c8;--pv-deep:#13244a;--pv-up:#3ddc97;--pv-dn:#ff6b6b}
+.pv-wrap{max-width:1600px;margin:0 auto;padding:clamp(20px,3vw,36px) max(2vw,12px) 40px}
+.pv-head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.pv-head h1{font-size:clamp(28px,3.4vw,40px);margin:0}
+.pv-sub{font:14px Inter,sans-serif;color:var(--mute);margin:4px 0 0}
+.pv-next{display:flex;gap:10px;flex-wrap:wrap}
+.pv-nx{border-left:3px solid var(--gold);padding:2px 12px;font-family:Inter,sans-serif}
+.pv-nx b{display:block;font-size:22px;font-weight:600;white-space:nowrap;color:var(--ink)}.pv-nx span{display:block;font-size:13px;color:var(--mute)}
+.pv-clocks{display:flex;flex-wrap:wrap;gap:8px}
+.pv-clk{color:var(--pv-ink);background:var(--pv-card);border:1px solid var(--pv-line);border-radius:8px;padding:6px 12px;min-width:112px;font-family:Inter,sans-serif}
+.pv-clk b{display:block;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pv-clk span{font-size:13px;color:var(--pv-mute);white-space:nowrap}
+.pv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--pv-dn)}.pv-dot.on{background:var(--pv-up)}
+.pv-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
+.pv-card{color:var(--pv-ink);background:var(--pv-card);border:1px solid var(--pv-line);border-top:3px solid var(--gold);border-radius:10px;padding:14px;display:flex;flex-direction:column;font-family:Inter,sans-serif}
+.pv-card h2{font:600 16px Inter,sans-serif;margin:0 0 10px;color:#d9b765}
+.pv-card a{color:#d9b765}
+.pv-tv{flex:1;min-height:var(--h,420px)}.pv-tv .tradingview-widget-container{height:100%}
+.pv-note{font:13px/1.5 Inter,sans-serif;color:var(--pv-mute);margin:8px 0 0}
+.pv-c4{grid-column:span 4}.pv-c5{grid-column:span 5}.pv-c6{grid-column:span 6}.pv-c7{grid-column:span 7}.pv-c8{grid-column:span 8}
+@media(max-width:1100px){.pv-c4,.pv-c5{grid-column:span 6}.pv-c7,.pv-c8{grid-column:span 12}}
+@media(max-width:700px){.pv-grid>*{grid-column:span 12!important}}
+.pv-cal{width:100%;border-collapse:collapse;font-size:14px}
+.pv-cal th,.pv-cal td{padding:7px 6px;border-bottom:1px solid var(--pv-line);text-align:left;white-space:nowrap;color:var(--pv-ink)}
+.pv-cal th{color:var(--pv-mute);font-weight:400;border-bottom:1px solid var(--pv-line)}
+.pv-cal tr.past td{color:#6f7d96}.pv-cal tr.nextrow td{color:#d9b765;font-weight:600}
+.pv-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pv-calc label{font-size:13px;color:var(--pv-mute);display:flex;flex-direction:column;gap:4px}
+.pv-calc input{font:16px Inter,sans-serif;background:var(--pv-deep);color:var(--pv-ink);border:1px solid var(--pv-line);border-radius:6px;padding:9px 10px;min-height:44px}
+.pv-res{margin-top:14px;padding:12px;border-radius:8px;background:var(--pv-deep)}
+.pv-res b{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.pv-bar{height:10px;border-radius:5px;background:#1d2f55;overflow:hidden;margin-top:8px}.pv-bar i{display:block;height:100%;background:var(--gold)}
+</style>
+<div class="pv-wrap">
+  <div class="pv-head">
+    <div><h1>Painel do investidor</h1><p class="pv-sub" id="pv-hoje"></p></div>
+    <div class="pv-next" id="pv-next"></div>
+    <div class="pv-clocks" id="pv-clocks"></div>
+  </div>
+  <div class="pv-card" style="margin-top:14px;padding:4px 6px;border-top-width:1px"><div class="pv-tv" style="--h:46px" id="w-tape"></div></div>
+  <div class="pv-grid">
+    <section class="pv-card pv-c4"><h2>Índices mundiais</h2><div class="pv-tv" style="--h:380px" id="w-idx"></div></section>
+    <section class="pv-card pv-c4"><h2>Moedas</h2><div class="pv-tv" style="--h:380px" id="w-fx"></div></section>
+    <section class="pv-card pv-c4"><h2>Commodities e cripto</h2><div class="pv-tv" style="--h:380px" id="w-cmd"></div></section>
+    <section class="pv-card pv-c8"><h2>Mercado americano: mapa de calor da Nasdaq 100</h2><div class="pv-tv" style="--h:560px" id="w-heat"></div></section>
+    <section class="pv-card pv-c4"><h2>Maiores altas, quedas e volume nos EUA</h2><div class="pv-tv" style="--h:560px" id="w-hot"></div></section>
+    <section class="pv-card pv-c6"><h2>Paridade cruzada de moedas</h2><div class="pv-tv" style="--h:360px" id="w-cross"></div></section>
+    <section class="pv-card pv-c6"><h2>Juros: DI futuro, Treasuries e Fed Funds</h2><div class="pv-tv" style="--h:360px" id="w-rates"></div>
+      <p class="pv-note">DI1: taxa anual implícita por vencimento. Treasuries e Fed Funds vêm do FRED, com o fechamento do dia útil anterior.</p></section>
+    <section class="pv-card pv-c4"><h2>Agenda de bancos centrais</h2>
+      <table class="pv-cal"><thead><tr><th>Decisão</th><th>Copom</th><th>FOMC</th></tr></thead><tbody id="pv-cal"></tbody></table>
+      <p class="pv-note">Datas oficiais do BCB e do Fed. A reunião do FOMC de 26 e 27/10/2027 será só de estratégia, sem decisão de juros; a última de 2027 foi antecipada para 17/11.</p></section>
+    <section class="pv-card pv-c4"><h2>Radar do Fed: probabilidade implícita</h2>
+      <div class="pv-calc">
+        <label>Fed Funds efetivo atual (%)<input id="effr" type="number" step="0.01" value="3.89"></label>
+        <label>Preço do ZQ do mês da reunião<input id="zq" type="number" step="0.005" value="96.125"></label>
+        <label>Dia da decisão no mês<input id="dday" type="number" min="1" max="31" value="27"></label>
+        <label>Dias no mês<input id="ndays" type="number" min="28" max="31" value="31"></label>
+      </div>
+      <div class="pv-res" id="pv-res"></div>
+      <p class="pv-note">Valores iniciais são exemplo. O Fed Funds efetivo está no quadro de juros; o preço do ZQ do mês da reunião está no CME, que não libera esse contrato para widgets. Método da CME FedWatch simplificado; para a série histórica completa use o <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener">CME FedWatch</a>.</p></section>
+    <section class="pv-card pv-c4"><h2>Curva DI ao longo do tempo</h2><div class="pv-tv" style="--h:420px" id="w-di"></div>
+      <p class="pv-note">Compare o vértice jan/29 com datas anteriores pelo seletor de período. Curva completa: <a href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/consultas/mercado-de-derivativos/precos-referenciais/taxas-referenciais-bm-fbovespa/" target="_blank" rel="noopener">taxas referenciais B3</a>.</p></section>
+    <section class="pv-card pv-c7"><h2>Calendário econômico</h2><div class="pv-tv" style="--h:560px" id="w-events"></div></section>
+    <section class="pv-card pv-c5"><h2>Notícias</h2><div class="pv-tv" style="--h:560px" id="w-news"></div></section>
+    <section class="pv-card pv-c5"><h2>Lista de acompanhamento</h2><div class="pv-tv" style="--h:560px" id="w-watch"></div></section>
+    <section class="pv-card pv-c7"><h2>QQQ com médias de 21 e 200 períodos</h2><div class="pv-tv" style="--h:560px" id="w-qqq"></div></section>
+  </div>
+  <p class="pv-note" style="color:var(--mute);margin-top:20px">Cotações fornecidas por widgets públicos do TradingView, com atraso conforme a bolsa (B3 e alguns índices podem ter 15 minutos ou mais). Status de pregão considera dias úteis e horário regular, sem feriados. Painel para uso pessoal, não constitui recomendação.</p>
+</div>
+</section>
+
 <!-- SOBRE -->
 <section class="view" id="v-sobre">
 <style>
@@ -380,12 +455,57 @@ function artigo(a){
   <p class="disc">O que você lê aqui é a forma como eu penso e decido meus próprios investimentos, compartilhada com propósito educacional. Nada neste artigo deve ser entendido como recomendação de compra, venda ou manutenção de ativos, nem como consultoria ou análise individualizada. As empresas citadas ilustram um método, não uma indicação. Dados válidos na data de publicação.</p>
   <div class="pn">${ant?`<a class="btn s" style="color:var(--ink)" href="#${esc(ant.id)}">Anterior: ${esc(ant.tk)}</a>`:"<span></span>"}${prox?`<a class="btn s" style="color:var(--ink)" href="#${esc(prox.id)}">Próximo: ${esc(prox.tk)}</a>`:""}</div>`;
 }
-const views=["inicio","arquivo","metodo","clube","sobre"];
+
+/* PAINEL: carrega só na primeira visita à página */
+let pvOn=false,pvTimer=null;
+function painel(){
+  if(pvOn)return;pvOn=true;
+  const T='dark',L='br',S=(name,d)=>({name,displayName:d}),quotes=g=>({symbolsGroups:g,showSymbolLogo:true});
+  function tv(id,file,cfg){const host=document.getElementById(id);const box=document.createElement('div');box.className='tradingview-widget-container';
+    const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.height='100%';
+    const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';sc.async=true;
+    sc.text=JSON.stringify(Object.assign({colorTheme:T,locale:L,isTransparent:true,width:'100%',height:'100%'},cfg));box.appendChild(inner);box.appendChild(sc);host.appendChild(box)}
+  tv('w-tape','ticker-tape',{height:46,displayMode:'adaptive',showSymbolLogo:true,symbols:[{proName:'BMFBOVESPA:IBOV',title:'Ibovespa'},{proName:'FX_IDC:USDBRL',title:'Dólar'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'FOREXCOM:NSXUSD',title:'Nasdaq 100'},{proName:'CAPITALCOM:DXY',title:'DXY'},{proName:'FRED:DGS10',title:'Treasury 10a'},{proName:'TVC:UKOIL',title:'Brent'},{proName:'TVC:GOLD',title:'Ouro'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'CAPITALCOM:VIX',title:'VIX'}]});
+  tv('w-idx','market-quotes',quotes([{name:'Principais',symbols:[S('FOREXCOM:SPXUSD','S&P 500'),S('FOREXCOM:NSXUSD','Nasdaq 100'),S('FOREXCOM:DJI','Dow Jones'),S('CAPITALCOM:VIX','VIX'),S('BMFBOVESPA:IBOV','Ibovespa'),S('XETR:DAX','DAX'),S('CAPITALCOM:J225','Nikkei 225'),S('SSE:000001','Xangai')]}]));
+  tv('w-fx','market-quotes',quotes([{name:'Principais',symbols:[S('FX_IDC:USDBRL','USD/BRL'),S('FX:EURUSD','EUR/USD'),S('CAPITALCOM:DXY','Índice DXY')]}]));
+  tv('w-cmd','market-quotes',quotes([{name:'Principais',symbols:[S('TVC:UKOIL','Brent'),S('TVC:USOIL','WTI'),S('TVC:GOLD','Ouro'),S('BITSTAMP:BTCUSD','Bitcoin'),S('BITSTAMP:ETHUSD','Ethereum')]}]));
+  tv('w-heat','stock-heatmap',{dataSource:'NASDAQ100',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',exchanges:[],hasTopBar:true,isDataSetEnabled:true,isZoomEnabled:true,hasSymbolTooltip:true});
+  tv('w-hot','hotlists',{exchange:'US',dateRange:'1D',showChart:true,showSymbolLogo:true,showFloatingTooltip:false});
+  tv('w-cross','forex-cross-rates',{currencies:['USD','EUR','BRL','JPY','GBP','CNY','CHF','CAD']});
+  tv('w-rates','market-quotes',quotes([{name:'DI futuro',symbols:[S('BMFBOVESPA:DI1F2028','DI jan/28'),S('BMFBOVESPA:DI1F2029','DI jan/29'),S('BMFBOVESPA:DI1F2030','DI jan/30'),S('BMFBOVESPA:DI1F2031','DI jan/31'),S('BMFBOVESPA:DI1F2033','DI jan/33'),S('BMFBOVESPA:DI1F2035','DI jan/35')]},{name:'Treasuries',symbols:[S('FRED:DGS2','2 anos'),S('FRED:DGS5','5 anos'),S('FRED:DGS10','10 anos'),S('FRED:DGS30','30 anos')]},{name:'Fed Funds',symbols:[S('FRED:EFFR','Fed Funds efetivo'),S('FRED:DFEDTARU','Meta: limite superior'),S('FRED:DFEDTARL','Meta: limite inferior')]}]));
+  tv('w-di','symbol-overview',{symbols:[['DI jan/29','BMFBOVESPA:DI1F2029|12M'],['DI jan/31','BMFBOVESPA:DI1F2031|12M'],['DI jan/35','BMFBOVESPA:DI1F2035|12M']],chartType:'line',lineWidth:2,showVolume:false,dateRanges:['1m|1D','3m|1D','12m|1W','60m|1W'],scalePosition:'right',scaleMode:'Normal'});
+  tv('w-events','events',{importanceFilter:'0,1',countryFilter:'br,us,eu,cn,jp,gb'});
+  tv('w-news','timeline',{feedMode:'all_symbols',displayMode:'regular'});
+  tv('w-watch','market-quotes',quotes([{name:'Tecnologia',symbols:[S('NASDAQ:CRWD','CrowdStrike'),S('NYSE:BE','Bloom Energy'),S('NYSE:IONQ','IonQ'),S('NYSE:CIEN','Ciena'),S('NASDAQ:LITE','Lumentum'),S('NASDAQ:DDOG','Datadog'),S('NASDAQ:MDB','MongoDB'),S('NASDAQ:FFIV','F5'),S('NASDAQ:NKTR','Nektar')]},{name:'ETFs',symbols:[S('NASDAQ:QQQ','QQQ'),S('AMEX:IVV','IVV'),S('NASDAQ:SQQQ','SQQQ'),S('NASDAQ:SHV','SHV'),S('AMEX:GLD','GLD'),S('AMEX:USO','USO'),S('BMFBOVESPA:NASD11','NASD11')]}]));
+  tv('w-qqq','advanced-chart',{theme:'dark',backgroundColor:'#0a1934',symbol:'NASDAQ:QQQ',interval:'D',timezone:'America/Sao_Paulo',style:'1',allow_symbol_change:true,hide_side_toolbar:false,studies:[{id:'MASimple@tv-basicstudies',inputs:{length:21}},{id:'MASimple@tv-basicstudies',inputs:{length:200}}]});
+  const mk=[{n:'Curitiba',z:'America/Sao_Paulo',o:[10,0],c:[18,0],ex:'B3'},{n:'Nova York',z:'America/New_York',o:[9,30],c:[16,0],ex:'NYSE'},{n:'Londres',z:'Europe/London',o:[8,0],c:[16,30],ex:'LSE'},{n:'Frankfurt',z:'Europe/Berlin',o:[9,0],c:[17,30],ex:'Xetra'},{n:'Tóquio',z:'Asia/Tokyo',o:[9,0],c:[15,30],ex:'TSE'},{n:'Hong Kong',z:'Asia/Hong_Kong',o:[9,30],c:[16,0],ex:'HKEX'}];
+  const parts=z=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p};
+  const tick=()=>{$("#pv-clocks").innerHTML=mk.map(m=>{const p=parts(m.z),t=(+p.hour%24)*60+(+p.minute);const open=!['Sat','Sun'].includes(p.weekday)&&t>=m.o[0]*60+m.o[1]&&t<m.c[0]*60+m.c[1];return `<div class="pv-clk"><span>${m.n}</span><b>${p.hour}:${p.minute}</b><span><i class="pv-dot ${open?'on':''}"></i>${m.ex} ${open?'aberta':'fechada'}</span></div>`}).join('')};
+  tick();pvTimer=setInterval(tick,15000);
+  $("#pv-hoje").textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  const copom=['2026-12-09','2027-01-27','2027-03-17','2027-04-28','2027-06-16','2027-08-04','2027-09-22','2027-10-27','2027-12-08'];
+  const fomc=['2026-12-09','2027-01-27','2027-03-17','2027-04-28','2027-06-09','2027-07-28','2027-09-15','2027-11-17'];
+  const d0=new Date(),today=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate());
+  const pd=x=>{const[a,b,c]=x.split('-').map(Number);return new Date(a,b-1,c)},fd=x=>pd(x).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'2-digit'});
+  const all=[...new Set([...copom,...fomc])].sort(),nC=copom.find(x=>pd(x)>=today),nF=fomc.find(x=>pd(x)>=today);
+  $("#pv-cal").innerHTML=all.map(x=>`<tr class="${pd(x)<today?'past':''} ${x===nC||x===nF?'nextrow':''}"><td>${fd(x)}</td><td>${copom.includes(x)?'Decisão':''}</td><td>${fomc.includes(x)?'Decisão':''}</td></tr>`).join('');
+  const days=x=>Math.round((pd(x)-today)/864e5),lbl=n=>n===0?'hoje':n===1?'amanhã':`em ${n} dias`;
+  $("#pv-next").innerHTML=(nC?`<div class="pv-nx"><span>Próximo Copom</span><b>${lbl(days(nC))}</b><span>${fd(nC)}</span></div>`:'')+(nF?`<div class="pv-nx"><span>Próximo FOMC</span><b>${lbl(days(nF))}</b><span>${fd(nF)}</span></div>`:'');
+  const ids=['effr','zq','dday','ndays'];
+  try{const v=JSON.parse(localStorage.getItem('fedcalc2')||'{}');ids.forEach(i=>{if(v[i])document.getElementById(i).value=v[i]})}catch(e){}
+  const calc=()=>{const g=i=>parseFloat(document.getElementById(i).value);const e=g('effr'),p=g('zq'),d=g('dday'),n=g('ndays'),r=$("#pv-res");
+    if([e,p,d,n].some(isNaN)||d>=n){r.textContent='Preencha os quatro campos.';return}
+    const post=((100-p)*n-e*d)/(n-d),move=e-post,prob=Math.abs(move)/0.25,dir=move>0?'corte':'alta',pc=Math.min(prob,1)*100;
+    r.innerHTML=`<span class="pv-note" style="margin:0">Taxa implícita após a reunião: ${post.toFixed(3)}%</span><br><b>${pc.toFixed(0)}%</b> de chance de ${dir} de 25 pb${prob>1?` (e ${((prob-1)*100).toFixed(0)}% de um segundo movimento)`:''}<div class="pv-bar"><i style="width:${pc}%"></i></div>`};
+  ids.forEach(i=>document.getElementById(i).addEventListener('input',()=>{try{localStorage.setItem('fedcalc2',JSON.stringify(Object.fromEntries(ids.map(k=>[k,document.getElementById(k).value]))))}catch(x){}calc()}));calc();
+}
+const views=["inicio","arquivo","metodo","clube","painel","sobre"];
 function rota(){
   const h=location.hash.slice(1)||"inicio";
   const a=A.find(x=>x.id===h);
   const v=a?"artigo":(views.includes(h)?h:"inicio");
   if(a)artigo(a);
+  if(v==="painel")painel();
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.body.classList.toggle("em-sobre",v==="sobre"||v==="artigo");
   document.querySelectorAll(".nav a").forEach(n=>{const t=n.getAttribute("href").slice(1);if(t===v||(v==="artigo"&&t==="arquivo"))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")});
