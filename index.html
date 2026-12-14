@@ -46,7 +46,7 @@ button,select,input{font:15px/1.2 Inter,system-ui,sans-serif}
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="The Strategy Club, início"><img src="logo.png" alt="The Strategy Club"></a>
     <nav class="nav" aria-label="Seções">
-      <a href="#inicio">Início</a><a href="#painel">Painel</a><a href="#arquivo">Artigos</a><a href="#metodo">Método</a><a href="#clube">Clube</a><a href="#sobre">Sobre</a>
+      <a href="#inicio">Início</a><a href="#arquivo">Artigos</a><a href="#metodo">Método</a><a href="#clube">Clube</a><a href="#mercado">Mercado</a><a href="#sobre">Sobre</a>
     </nav>
   </div>
 </header>
@@ -275,9 +275,9 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
 </section>
 
 <!-- PAINEL -->
-<section class="view" id="v-painel">
+<section class="view" id="v-mercado">
 <style>
-#v-painel{--pv-card:#0a1934;--pv-line:#22314f;--pv-ink:#eef2f8;--pv-mute:#a9b4c8;--pv-deep:#13244a;--pv-up:#3ddc97;--pv-dn:#ff6b6b}
+#v-mercado{--pv-card:#0a1934;--pv-line:#22314f;--pv-ink:#eef2f8;--pv-mute:#a9b4c8;--pv-deep:#13244a;--pv-up:#3ddc97;--pv-dn:#ff6b6b}
 .pv-wrap{max-width:1600px;margin:0 auto;padding:clamp(20px,3vw,36px) max(2vw,12px) 40px}
 .pv-head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
 .pv-head h1{font-size:clamp(28px,3.4vw,40px);margin:0}
@@ -312,7 +312,7 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
 </style>
 <div class="pv-wrap">
   <div class="pv-head">
-    <div><h1>Painel do investidor</h1><p class="pv-sub" id="pv-hoje"></p></div>
+    <div><h1>Panorama do mercado</h1><p class="pv-sub" id="pv-hoje"></p></div>
     <div class="pv-next" id="pv-next"></div>
     <div class="pv-clocks" id="pv-clocks"></div>
   </div>
@@ -499,13 +499,13 @@ function painel(){
     r.innerHTML=`<span class="pv-note" style="margin:0">Taxa implícita após a reunião: ${post.toFixed(3)}%</span><br><b>${pc.toFixed(0)}%</b> de chance de ${dir} de 25 pb${prob>1?` (e ${((prob-1)*100).toFixed(0)}% de um segundo movimento)`:''}<div class="pv-bar"><i style="width:${pc}%"></i></div>`};
   ids.forEach(i=>document.getElementById(i).addEventListener('input',()=>{try{localStorage.setItem('fedcalc2',JSON.stringify(Object.fromEntries(ids.map(k=>[k,document.getElementById(k).value]))))}catch(x){}calc()}));calc();
 }
-const views=["inicio","arquivo","metodo","clube","painel","sobre"];
+const views=["inicio","arquivo","metodo","clube","mercado","sobre"];
 function rota(){
-  const h=location.hash.slice(1)||"inicio";
+  let h=location.hash.slice(1)||"inicio";if(h==="painel")h="mercado";
   const a=A.find(x=>x.id===h);
   const v=a?"artigo":(views.includes(h)?h:"inicio");
   if(a)artigo(a);
-  if(v==="painel")painel();
+  if(v==="mercado")painel();
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.body.classList.toggle("em-sobre",v==="sobre"||v==="artigo");
   document.querySelectorAll(".nav a").forEach(n=>{const t=n.getAttribute("href").slice(1);if(t===v||(v==="artigo"&&t==="arquivo"))n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")});
