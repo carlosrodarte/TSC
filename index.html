@@ -300,6 +300,23 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
 .pv-c4{grid-column:span 4}.pv-c5{grid-column:span 5}.pv-c6{grid-column:span 6}.pv-c7{grid-column:span 7}.pv-c8{grid-column:span 8}
 @media(max-width:1100px){.pv-c4,.pv-c5{grid-column:span 6}.pv-c7,.pv-c8{grid-column:span 12}}
 @media(max-width:700px){.pv-grid>*{grid-column:span 12!important}}
+.etf-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.etf-kpi{background:var(--pv-deep);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--pv-mute)}
+.etf-kpi b{display:block;font-size:22px;font-weight:600;color:var(--pv-ink);font-variant-numeric:tabular-nums}
+.etf-h3{font:600 14px Inter,sans-serif;color:var(--pv-ink);margin:16px 0 6px}
+.etf-l{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:10px;align-items:center;min-height:25px;font-size:13px}
+.etf-l.d{grid-template-columns:150px minmax(0,1fr) 62px 62px}
+.etf-l .n{text-align:right;color:var(--pv-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.etf-l .v{text-align:right;color:var(--pv-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.etf-l .h{color:var(--pv-mute);font-size:12px;text-align:right}
+.etf-p{position:relative;height:16px;border-left:1px solid #3a4a6b}
+.etf-b{position:absolute;left:0;top:0;height:16px;border-radius:0 4px 4px 0}
+.etf-b.f{top:4px;height:8px;box-shadow:0 0 0 1.5px var(--pv-card)}
+.etf-leg{font-size:12px;color:var(--pv-mute);margin:4px 0}.etf-leg span{margin-right:14px;white-space:nowrap}
+.etf-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.etf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:1100px){.etf-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.etf-l{grid-template-columns:104px minmax(0,1fr) 54px;gap:6px;font-size:12px}.etf-l.d{grid-template-columns:96px minmax(0,1fr) 50px 50px}.etf-kpi b{font-size:18px}}
 .pv-cal{width:100%;border-collapse:collapse;font-size:14px}
 .pv-cal th,.pv-cal td{padding:7px 6px;border-bottom:1px solid var(--pv-line);text-align:left;white-space:nowrap;color:var(--pv-ink)}
 .pv-cal th{color:var(--pv-mute);font-weight:400;border-bottom:1px solid var(--pv-line)}
@@ -344,6 +361,9 @@ pre{background:var(--navy);color:#e7ebf2;padding:18px;border-radius:10px;font:14
     <section class="pv-card pv-c5"><h2>Notícias</h2><div class="pv-tv" style="--h:560px" id="w-news"></div></section>
     <section class="pv-card pv-c5"><h2>Lista de acompanhamento</h2><div class="pv-tv" style="--h:560px" id="w-watch"></div></section>
     <section class="pv-card pv-c7"><h2>QQQ com médias de 21 e 200 períodos</h2><div class="pv-tv" style="--h:560px" id="w-qqq"></div></section>
+    <section class="pv-card pv-c6" id="etf-QQQ"></section>
+    <section class="pv-card pv-c6" id="etf-IVV"></section>
+    <section class="pv-card pv-c12" style="grid-column:span 12" id="etf-SOB"></section>
   </div>
   <h2 style="font:600 18px Merriweather,serif;margin:28px 0 10px">Horário das bolsas</h2>
   <div class="pv-clocks" id="pv-clocks"></div>
@@ -500,6 +520,34 @@ function painel(){
     const post=((100-p)*n-e*d)/(n-d),move=e-post,prob=Math.abs(move)/0.25,dir=move>0?'corte':'alta',pc=Math.min(prob,1)*100;
     r.innerHTML=`<span class="pv-note" style="margin:0">Taxa implícita após a reunião: ${post.toFixed(3)}%</span><br><b>${pc.toFixed(0)}%</b> de chance de ${dir} de 25 pb${prob>1?` (e ${((prob-1)*100).toFixed(0)}% de um segundo movimento)`:''}<div class="pv-bar"><i style="width:${pc}%"></i></div>`};
   ids.forEach(i=>document.getElementById(i).addEventListener('input',()=>{try{localStorage.setItem('fedcalc2',JSON.stringify(Object.fromEntries(ids.map(k=>[k,document.getElementById(k).value]))))}catch(x){}calc()}));calc();
+  etf();
+}
+async function etf(){
+  const AZ='#4a9bf5',LA='#f47230',CZ='#878787';
+  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+  const fp=(v,c)=>v==null?'ausente':v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c})+'%';
+  let d;try{const r=await fetch('etf-composicao.json?v=20261218');if(!r.ok)throw 0;d=await r.json()}catch(e){['QQQ','IVV','SOB'].forEach(k=>{const h=document.getElementById('etf-'+k);if(h)h.textContent='Não foi possível carregar a composição dos ETFs.'});return}
+  const mx=l=>Math.max(...l.flatMap(x=>[x.QQQ||0,x.IVV||0])),mE=mx(d.empresas),mS=mx(d.setores);
+  const bar=(v,m,c,f)=>{const b=el('span','etf-b'+(f?' f':''));b.style.width=(v/m*100)+'%';b.style.background=c;return b};
+  const lin=(n,bs,vs,hd)=>{const l=el('div','etf-l'+(vs.length===2?' d':''));const p=el('span',hd?'':'etf-p');bs.forEach(b=>p.append(b));l.append(el('span','n',n),p,...vs.map(v=>el('span',hd?'h':'v',v)));return l};
+  const leg=it=>{const g=el('div','etf-leg');it.forEach(([c,t])=>{const s=el('span'),i=el('i');i.style.background=c;s.append(i,t);g.append(s)});return g};
+  const dt=d.dataPosicoes.split('-').reverse().join('/');
+  const rod=()=>el('p','pv-note','Fontes: Schwab e Frenzy Capital. Posições de '+dt+'; alguns pesos do IVV e os setores podem ter outra data. Alphabet soma GOOGL e GOOG. Composição anterior à reconstituição dos índices de 21/12/2026.');
+  ['QQQ','IVV'].forEach(f=>{const a=document.getElementById('etf-'+f),info=d.fundos[f];a.innerHTML='';
+    a.append(el('h2','','Composição do '+f+' ('+info.nome+')'));const k=el('div','etf-kpis');
+    [['10 maiores empresas',info.top10Empresas],['Semicondutores entre os maiores',info.semicondutores],['Demais '+info.demaisPosicoes+' posições',info.demais]].forEach(([t,v])=>{const c=el('div','etf-kpi',t);c.append(el('b','',fp(v,1)));k.append(c)});
+    a.append(k,el('div','etf-h3','Maiores empresas, % do fundo'),leg([[AZ,'Demais empresas'],[LA,'Semicondutores (●)']]));
+    d.empresas.filter(x=>x[f]!=null).sort((x,y)=>y[f]-x[f]).slice(0,19).forEach(x=>a.append(lin(x.nome+(x.semi?' ●':''),[bar(x[f],mE,x.semi?LA:AZ)],[fp(x[f],2)])));
+    a.append(el('div','etf-h3','Setores, % do fundo'));
+    [...d.setores].sort((x,y)=>(x.residuo?1:0)-(y.residuo?1:0)||y[f]-x[f]).forEach(x=>a.append(lin(x.nome,[bar(x[f],mS,x.residuo?CZ:AZ)],[fp(x[f],1)])));
+    a.append(rod())});
+  const a=document.getElementById('etf-SOB');a.innerHTML='';
+  a.append(el('h2','','Sobreposição: QQQ x IVV'),leg([[LA,'QQQ (barra larga)'],[AZ,'IVV (barra fina)']]));
+  const cols=el('div','etf-cols');
+  const blo=(t,l,m,c)=>{const w=el('div');w.append(el('div','etf-h3',t),lin('',[],['QQQ','IVV'],true));l.forEach(x=>{const bs=[];if(x.QQQ!=null)bs.push(bar(x.QQQ,m,LA));if(x.IVV!=null)bs.push(bar(x.IVV,m,AZ,true));w.append(lin(x.nome,bs,[fp(x.QQQ,c),fp(x.IVV,c)]))});cols.append(w)};
+  const com=x=>x.QQQ!=null&&x.IVV!=null;
+  blo('Empresas nos dois fundos, %',d.empresas.filter(com),mE,2);blo('Empresas em apenas um dos fundos, %',d.empresas.filter(x=>!com(x)),mE,2);blo('Setores, %',d.setores,mS,1);
+  a.append(cols,rod());
 }
 const views=["inicio","arquivo","metodo","clube","mercado","sobre"];
 function rota(){
